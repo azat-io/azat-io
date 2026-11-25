@@ -13,8 +13,8 @@ import '~/styles/spaces.css'
 
 interface Props {
   type?: 'article' | 'website' | 'profile'
+  image?: undefined | string | false
   keywords?: undefined | string[]
-  image?: undefined | string
   date?: undefined | Date
   description: string
   title: string
@@ -147,26 +147,32 @@ let isProduction = import.meta.env.PROD
     property="og:description"
     content={description}
   />
-  <meta
-    property="og:image"
-    content={image}
-  />
-  <meta
-    property="og:image:type"
-    content="image/png"
-  />
-  <meta
-    property="og:image:width"
-    content="1200"
-  />
-  <meta
-    property="og:image:height"
-    content="630"
-  />
-  <meta
-    content={`${t('cover-for')} ${pageTitle}`}
-    property="og:image:alt"
-  />
+  {
+    image && (
+      <>
+        <meta
+          property="og:image"
+          content={image}
+        />
+        <meta
+          property="og:image:type"
+          content="image/png"
+        />
+        <meta
+          property="og:image:width"
+          content="1200"
+        />
+        <meta
+          property="og:image:height"
+          content="630"
+        />
+        <meta
+          content={`${t('cover-for')} ${pageTitle}`}
+          property="og:image:alt"
+        />
+      </>
+    )
+  }
 
   {
     type === 'article' && (
@@ -221,10 +227,6 @@ let isProduction = import.meta.env.PROD
   }
 
   <meta
-    content="summary_large_image"
-    property="twitter:card"
-  />
-  <meta
     property="twitter:url"
     content={Astro.url}
   />
@@ -244,10 +246,20 @@ let isProduction = import.meta.env.PROD
     property="twitter:description"
     content={description}
   />
-  <meta
-    property="twitter:image"
-    content={image}
-  />
+  {
+    image && (
+      <>
+        <meta
+          content="summary_large_image"
+          property="twitter:card"
+        />
+        <meta
+          property="twitter:image"
+          content={image}
+        />
+      </>
+    )
+  }
   <slot />
 
   <script is:inline>

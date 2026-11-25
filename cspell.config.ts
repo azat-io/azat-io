@@ -119,6 +119,7 @@ export default defineConfig({
     'suzumiya',
     'swordsmith',
     'takopi',
+    'takumi',
     'tekkonkinkreet',
     'tensei',
     'todoctor',

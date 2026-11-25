@@ -36,7 +36,6 @@
     "@kindspells/astro-shield": "^1.7.1",
     "@playform/compress": "^0.2.5",
     "@poppanator/sveltekit-svg": "^7.0.1",
-    "@vercel/og": "^1.0.1",
     "astro": "^7.4.7",
     "browserslist": "^4.29.5",
     "hastscript": "^9.0.3",
@@ -49,6 +48,7 @@
     "remark-math": "^6.0.0",
     "remark-sectionize": "^2.1.0",
     "svelte": "^5.57.3",
+    "takumi-js": "^2.22.1",
     "typescript": "^6.0.3",
     "typograf": "^7.9.1",
     "unist-util-visit": "^5.2.0"
