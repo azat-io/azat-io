@@ -22,6 +22,42 @@ import { remarkKatex } from './plugins/remark-katex'
 import { homepage } from './package.json'
 
 export default defineConfig({
+  integrations: [
+    shield({
+      securityHeaders: {
+        contentSecurityPolicy: {
+          cspDirectives: {
+            'default-src': "'none'",
+          },
+        },
+        enableOnStaticPages: {
+          provider: 'netlify',
+        },
+      },
+      sri: {
+        scriptsAllowListUrls: ['https://cdn.usefathom.com/script.js'],
+      },
+    }),
+    compress({
+      HTML: {
+        'html-minifier-terser': {
+          minifyCSS: false,
+        },
+      },
+      JavaScript: false,
+      Image: false,
+      CSS: false,
+      SVG: true,
+    }),
+    sitemap({
+      filter: page => {
+        let homepagePattern = new RegExp(`^${homepage}/?$`)
+        return !homepagePattern.test(page)
+      },
+    }),
+    svelte(),
+    mdx(),
+  ],
   markdown: {
     processor: unified({
       rehypePlugins: [
@@ -56,38 +92,6 @@ export default defineConfig({
       },
     },
   },
-  integrations: [
-    shield({
-      securityHeaders: {
-        contentSecurityPolicy: {
-          cspDirectives: {
-            'default-src': "'none'",
-          },
-        },
-        enableOnStaticPages: {
-          provider: 'netlify',
-        },
-      },
-      sri: {
-        scriptsAllowListUrls: ['https://cdn.usefathom.com/script.js'],
-      },
-    }),
-    compress({
-      JavaScript: false,
-      Image: false,
-      HTML: true,
-      CSS: false,
-      SVG: true,
-    }),
-    sitemap({
-      filter: page => {
-        let homepagePattern = new RegExp(`^${homepage}/?$`)
-        return !homepagePattern.test(page)
-      },
-    }),
-    svelte(),
-    mdx(),
-  ],
   vite: {
     build: {
       rollupOptions: {
