@@ -32,22 +32,18 @@ export function getStaticPaths() {
   title={t('title')}
   size="l"
 >
-  <Title>
-    {t('title')}
-  </Title>
+  <Title>{t('title')}</Title>
   <TravelWorldMap countries={collection.map(({ code }) => code)} />
   <ul class="list">
-    {
-      collection.map(({ originName, originLang, code }) => (
-        <TravelMapCard
-          name={t(code as keyof typeof t)}
-          originName={originName}
-          originLang={originLang}
-          code={code}
-          tag="li"
-        />
-      ))
-    }
+    {collection.map(({ originName, originLang, code }) => (
+      <TravelMapCard
+        name={t(code as keyof typeof t)}
+        {originName}
+        {originLang}
+        tag="li"
+        {code}
+      />
+    ))}
   </ul>
 </LayoutDefault>
 

@@ -27,53 +27,49 @@ let previousPost = isFirstPost ? null : posts.at(indexOfCurrentPost + 1)
 let nextPost = isLastPost ? null : posts.at(indexOfCurrentPost - 1)
 ---
 
-{
-  locale === localeValue && (
-    <>
-      {isFirstPost ?
-        <div />
-      : <div class:list={['post', 'post-previous']}>
-          <a
-            href={`/${locale}/blog/${previousPost?.slug}`}
-            class="link link-previous"
-          >
-            <IconArrowLeft class="icon" />
-            <div>
-              <Typography
-                color="primary"
-                size="s"
-              >
-                {t('previous-post')}
-              </Typography>
-              <Typography color="inherit">
-                {previousPost?.data.title}
-              </Typography>
-            </div>
-          </a>
-        </div>
-      }
-      {!isLastPost && (
-        <div class:list={['post', 'post-next']}>
-          <a
-            href={`/${locale}/blog/${nextPost?.slug}`}
-            class="link link-next"
-          >
-            <div>
-              <Typography
-                color="primary"
-                size="s"
-              >
-                {t('next-post')}
-              </Typography>
-              <Typography color="inherit">{nextPost?.data.title}</Typography>
-            </div>
-            <IconArrowRight class="icon" />
-          </a>
-        </div>
-      )}
-    </>
-  )
-}
+{locale === localeValue && (
+  <>
+    {isFirstPost ?
+      <div />
+    : <div class:list={['post', 'post-previous']}>
+        <a
+          href={`/${locale}/blog/${previousPost?.slug}`}
+          class="link link-previous"
+        >
+          <IconArrowLeft class="icon" />
+          <div>
+            <Typography
+              color="primary"
+              size="s"
+            >
+              {t('previous-post')}
+            </Typography>
+            <Typography color="inherit">{previousPost?.data.title}</Typography>
+          </div>
+        </a>
+      </div>
+    }
+    {!isLastPost && (
+      <div class:list={['post', 'post-next']}>
+        <a
+          href={`/${locale}/blog/${nextPost?.slug}`}
+          class="link link-next"
+        >
+          <div>
+            <Typography
+              color="primary"
+              size="s"
+            >
+              {t('next-post')}
+            </Typography>
+            <Typography color="inherit">{nextPost?.data.title}</Typography>
+          </div>
+          <IconArrowRight class="icon" />
+        </a>
+      </div>
+    )}
+  </>
+)}
 
 <style>
   .link {

@@ -17,30 +17,28 @@ let locale = getLocaleFromUrl(Astro.url)
 let t = useTranslations(locale, 'blog')
 ---
 
-{
-  translations.length > 0 ?
-    <div class="available-languages">
-      <Typography
-        tag="span"
-        size="xs"
-      >
-        {t('also-translated')}
-      </Typography>
-      <ul class="list">
-        {translations.map(post => (
-          <li
-            itemtype="https://schema.org/Language"
-            itemprop="availableLanguage"
-            class="item"
-            itemscope
-          >
-            <BlogLocaleLink {...post} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  : null
-}
+{translations.length > 0 ?
+  <div class="available-languages">
+    <Typography
+      tag="span"
+      size="xs"
+    >
+      {t('also-translated')}
+    </Typography>
+    <ul class="list">
+      {translations.map(post => (
+        <li
+          itemtype="https://schema.org/Language"
+          itemprop="availableLanguage"
+          class="item"
+          itemscope
+        >
+          <BlogLocaleLink {...post} />
+        </li>
+      ))}
+    </ul>
+  </div>
+: null}
 
 <style>
   .available-languages {

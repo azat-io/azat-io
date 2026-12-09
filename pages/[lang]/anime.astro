@@ -31,14 +31,12 @@ export function getStaticPaths() {
 >
   <Title>{t('title')}</Title>
   <AnimeList>
-    {
-      collection.map((anime, index) => (
-        <AnimeCard
-          name={t(anime.id as keyof typeof t)}
-          lazy={index > 8}
-          {...anime}
-        />
-      ))
-    }
+    {collection.map((anime, index) => (
+      <AnimeCard
+        name={t(anime.id as keyof typeof t)}
+        lazy={index > 8}
+        {...anime}
+      />
+    ))}
   </AnimeList>
 </LayoutDefault>

@@ -34,14 +34,12 @@ let { description, keywords, badges, links, title, id } = Astro.props
       <header>
         <Title itemprop="name">{title}</Title>
         <div class="badges">
-          {
-            badges.map(({ name, url }) => (
-              <img
-                alt={name}
-                src={url}
-              />
-            ))
-          }
+          {badges.map(({ name, url }) => (
+            <img
+              alt={name}
+              src={url}
+            />
+          ))}
         </div>
       </header>
       <ProjectsInfobox

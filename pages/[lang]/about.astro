@@ -96,7 +96,9 @@ export function getStaticPaths() {
 >
   <section aria-labelledby="about">
     <Title id="about">{t('title')}</Title>
-    {locale === 'ru' ? <RuAbout /> : <EnAbout />}
+    {locale === 'ru' ?
+      <RuAbout />
+    : <EnAbout />}
   </section>
   <section aria-labelledby="links">
     <Typography
@@ -117,18 +119,16 @@ export function getStaticPaths() {
         content={tHead('name')}
         itemprop="name"
       />
-      {
-        socialMedia.map(({ username, link, type }) => (
-          <AboutSocial
-            id={`social-${type}`}
-            name={t(type)}
-            itemprop="url"
-            {username}
-            {link}
-            {type}
-          />
-        ))
-      }
+      {socialMedia.map(({ username, link, type }) => (
+        <AboutSocial
+          id={`social-${type}`}
+          name={t(type)}
+          itemprop="url"
+          {username}
+          {link}
+          {type}
+        />
+      ))}
     </AboutSocialLinks>
   </section>
 </LayoutDefault>

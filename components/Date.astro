@@ -16,11 +16,9 @@ let locale = getLocaleFromUrl(Astro.url)
   class:list={[className]}
   {...props}
 >
-  {
-    date.toLocaleDateString(locale, {
-      year: 'numeric',
-      day: 'numeric',
-      month: 'long',
-    })
-  }
+  {date.toLocaleDateString(locale, {
+    year: 'numeric',
+    day: 'numeric',
+    month: 'long',
+  })}
 </time>

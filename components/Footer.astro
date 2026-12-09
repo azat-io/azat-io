@@ -59,21 +59,19 @@ let icons = [
     CC BY-NC-SA 4.0
   </Typography>
   <div class="part">
-    {
-      icons.map(({ icon: Icon, name, link, id }) => (
-        <a
-          aria-label={`${t('follow-me-on')} ${name}`}
-          id={`footer-${id.toLowerCase()}`}
-          rel="noreferrer noopener"
-          target="_blank"
-          class="link"
-          href={link}
-        >
-          <Icon class="icon" />
-          <Hidden>{name}</Hidden>
-        </a>
-      ))
-    }
+    {icons.map(({ icon: Icon, name, link, id }) => (
+      <a
+        aria-label={`${t('follow-me-on')} ${name}`}
+        id={`footer-${id.toLowerCase()}`}
+        rel="noreferrer noopener"
+        target="_blank"
+        class="link"
+        href={link}
+      >
+        <Icon class="icon" />
+        <Hidden>{name}</Hidden>
+      </a>
+    ))}
   </div>
 </footer>
 

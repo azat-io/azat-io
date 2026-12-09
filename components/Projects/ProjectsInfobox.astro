@@ -38,16 +38,14 @@ let projectLinks = Object.entries(links).map(
   />
   <figcaption>
     <ul class="links">
-      {
-        projectLinks.map(({ link, type }) => (
-          <li class="item">
-            <ProjectsLink
-              link={link}
-              type={type}
-            />
-          </li>
-        ))
-      }
+      {projectLinks.map(({ link, type }) => (
+        <li class="item">
+          <ProjectsLink
+            {link}
+            {type}
+          />
+        </li>
+      ))}
     </ul>
   </figcaption>
 </figure>

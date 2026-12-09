@@ -36,17 +36,15 @@ let logos = Object.fromEntries(
 let logo = logos[id]?.()
 ---
 
-{
-  logo && (
-    <div
-      class:list={['logo', `size-${size}`, className]}
-      {...props}
-    >
-      <Fragment set:html={logo} />
-      <Hidden>{`${t('logo-of')} ${title}`}</Hidden>
-    </div>
-  )
-}
+{logo && (
+  <div
+    class:list={['logo', `size-${size}`, className]}
+    {...props}
+  >
+    <Fragment set:html={logo} />
+    <Hidden>{`${t('logo-of')} ${title}`}</Hidden>
+  </div>
+)}
 
 <style>
   .logo {

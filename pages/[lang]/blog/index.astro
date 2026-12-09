@@ -24,16 +24,14 @@ export function getStaticPaths() {
 >
   <Title>{t('title')}</Title>
   <BlogList>
-    {
-      posts.map(({ data: { description, title, date }, slug, body }) => (
-        <BlogCard
-          {description}
-          {title}
-          {slug}
-          {date}
-          {body}
-        />
-      ))
-    }
+    {posts.map(({ data: { description, title, date }, slug, body }) => (
+      <BlogCard
+        {description}
+        {title}
+        {slug}
+        {date}
+        {body}
+      />
+    ))}
   </BlogList>
 </LayoutDefault>

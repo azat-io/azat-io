@@ -112,34 +112,32 @@ let changeLanguageUrl = url.pathname.replace(
       </Typography>
     </summary>
     <div class="locale-select">
-      {
-        locales.map(({ originName, flag, code }) => {
-          let path = url.pathname
-            .replace(/^\/\w{2}/u, `/${code}`)
-            .replace(/\.html$/u, '')
-          return (
-            <a
-              aria-label={t(code)}
-              class="locale"
-              href={path}
-            >
-              <Flag
-                name={t(code)}
-                code={flag}
-              />
-              <div class="name-container">
-                <Typography
-                  color="brand"
-                  size="s"
-                >
-                  {t(code)}
-                </Typography>
-                <Typography size="xs">{originName}</Typography>
-              </div>
-            </a>
-          )
-        })
-      }
+      {locales.map(({ originName, flag, code }) => {
+        let path = url.pathname
+          .replace(/^\/\w{2}/u, `/${code}`)
+          .replace(/\.html$/u, '')
+        return (
+          <a
+            aria-label={t(code)}
+            class="locale"
+            href={path}
+          >
+            <Flag
+              name={t(code)}
+              code={flag}
+            />
+            <div class="name-container">
+              <Typography
+                color="brand"
+                size="s"
+              >
+                {t(code)}
+              </Typography>
+              <Typography size="xs">{originName}</Typography>
+            </div>
+          </a>
+        )
+      })}
     </div>
   </details>
   <button
