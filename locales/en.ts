@@ -1,3 +1,5 @@
+import { NBSP } from '~/constants'
+
 export default {
   anime: {
     'higehiro-after-being-rejected-i-shaved-and-took-in-a-high-school-runaway':
@@ -163,8 +165,7 @@ export default {
     sky: 'Sky',
   },
   blog: {
-    'translate-1':
-      'Glad you enjoyed the\u{A0}post and\u{A0}found it useful. Your support helps the\u{A0}development of\u{A0}the\u{A0}blog and I\u{A0}am grateful for\u{A0}any help. I am looking for contributors to\u{A0}translate this post into {language}.',
+    'translate-1': `Glad you enjoyed the${NBSP}post and${NBSP}found it useful. Your support helps the${NBSP}development of${NBSP}the${NBSP}blog and I${NBSP}am grateful for${NBSP}any help. I am looking for contributors to${NBSP}translate this post into {language}.`,
     description:
       'Personal blog of Azat S. Front-end developer, creator of technical content, open source community member',
     'translate-2':
@@ -217,9 +218,8 @@ export default {
     by: '— by',
   },
   timeline: {
-    description:
-      'My lifetime visualization. Each cell represents one week. There are 52 weeks in\u{A0}each row, which equals 1\u{A0}year.',
-    'time-since-i-was-born': "It's been a long time since I\u{A0}was born:",
+    description: `My lifetime visualization. Each cell represents one week. There are 52 weeks in${NBSP}each row, which equals 1${NBSP}year.`,
+    'time-since-i-was-born': `It's been a long time since I${NBSP}was born:`,
     minutes: {
       other: 'minutes',
       one: 'minute',
@@ -228,7 +228,7 @@ export default {
       other: 'seconds',
       one: 'second',
     },
-    'life-expectancy-at-birth': 'Life expectancy at\u{A0}birth',
+    'life-expectancy-at-birth': `Life expectancy at${NBSP}birth`,
     months: {
       other: 'months',
       one: 'month',
@@ -280,8 +280,7 @@ export default {
     jp: 'Japan',
   },
   index: {
-    greeting:
-      'Hi there! My name is Azat. I am a frontend developer. On\u{A0}this site I share my thoughts and ideas about development and\u{A0}modern technologies.',
+    greeting: `Hi there! My name is Azat. I am a frontend developer. On${NBSP}this site I share my thoughts and ideas about development and${NBSP}modern technologies.`,
     description:
       'Personal website of Azat S. Front-end developer, creator of technical content, open source community member',
     'website-subtitle': 'for reinventing the wheel',

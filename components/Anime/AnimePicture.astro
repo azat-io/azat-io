@@ -14,24 +14,14 @@ let { lazy = true, name, id } = Astro.props
 
 let locale = getLocaleFromUrl(Astro.url)
 let t = useTranslations(locale, 'anime')
-
-let images = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/anime/*',
-)
-images = Object.fromEntries(
-  Object.entries(images).map(([key, value]) => [
-    key.replace('../../assets/anime/', '').replace(/\.png$/u, ''),
-    value,
-  ]),
-)
 ---
 
 <div class="image-container">
   <Picture
+    src={import(`../../assets/anime/${id}.png`)}
     alt={`${t('cover-for')} ${name}`}
     loading={lazy ? 'lazy' : 'eager'}
     formats={['avif', 'webp']}
-    src={images[id]!()}
     decoding="async"
     widths={[280]}
     class="image"

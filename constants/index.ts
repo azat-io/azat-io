@@ -1,4 +1,9 @@
 /**
+ * Non-breaking space.
+ */
+export const NBSP = '\u{A0}'
+
+/**
  * Email address for contact.
  */
 export const SOCIAL_EMAIL = 'to@azat.io'

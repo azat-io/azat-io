@@ -16,24 +16,15 @@ let { class: className, size = 'm', title, id, ...props } = Astro.props
 let locale = getLocaleFromUrl(Astro.url)
 let t = useTranslations(locale, 'projects')
 
-let logos = Object.fromEntries(
-  Object.entries(
-    import.meta.glob('../../content/projects/**/**', {
-      import: 'default',
-      query: '?raw',
-    }),
-  )
-    .filter(([key]) => key.includes('assets/logo'))
-    .map(([path, getLogo]) => [
-      path
-        .replace('../../content/projects/', '')
-        .replace('/assets/logo', '')
-        .replace(/\.svg$/u, ''),
-      getLogo,
-    ]),
+let logos = import.meta.glob<string>(
+  '../../content/projects/*/assets/logo.svg',
+  {
+    import: 'default',
+    query: '?raw',
+  },
 )
 
-let logo = logos[id]?.()
+let logo = logos[`../../content/projects/${id}/assets/logo.svg`]?.()
 ---
 
 {logo && (
