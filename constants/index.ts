@@ -18,16 +18,16 @@ export const SOCIAL_GITHUB = 'azat-io'
 /**
  * Twitter username (RU).
  *
- * @see https://twitter.com/azat_io
+ * @see https://twitter.com/azat_io_ru
  */
-export const SOCIAL_X_RU = 'azat_io'
+export const SOCIAL_X_RU = 'azat_io_ru'
 
 /**
  * Twitter username (EN).
  *
- * @see https://twitter.com/azat_io_en
+ * @see https://twitter.com/azat_io
  */
-export const SOCIAL_X_EN = 'azat_io_en'
+export const SOCIAL_X_EN = 'azat_io'
 
 /**
  * Bluesky username.
